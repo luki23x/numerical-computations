@@ -44,7 +44,7 @@ for i in range(1,nx-1):
 
 u[0,:] = 0
 u[-1,:] = 0
-u[:,-1] = np.sin(np.pi*x)
+u[:,-1] = 0.5*np.sin(np.pi*x)
 u[:,0] = 0
 
 n =0
@@ -68,11 +68,11 @@ for _ in range(nt):
 
 fig1,ax1 = plt.subplots(subplot_kw = {"projection": "3d"})
 X,Y = np.meshgrid(x,y)
-surf1 = ax1.plot_surface(X,Y, frames[0].T,cmap ='viridis',vmin = 0, vmax = 1)
+surf1 = ax1.plot_surface(X,Y, frames[0].T,cmap ='inferno',vmin = 0, vmax = 1)
 fig1.colorbar(surf1)
 def update(k):
     ax1.clear()
-    ax1.plot_surface(X,Y,frames[k].T,vmin =0 , vmax = 1,cmap = 'viridis')
+    ax1.plot_surface(X,Y,frames[k].T,vmin =0 , vmax = 1,cmap = 'inferno')
     ax1.set_zlim(0,1)
     ax1.set_xlabel("x")
     ax1.set_ylabel("y")
