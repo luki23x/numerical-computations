@@ -93,7 +93,7 @@ two thirds of the heat crosses to the cooler's half; the rest leaves through the
 sides.
 
 The update uses NumPy slicing instead of loops over the grid, which makes each
-step roughly 200 times faster.
+step roughly 200 times faster (shoutout claude).
 
 ### 1D wave equation
 
