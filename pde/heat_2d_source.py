@@ -78,4 +78,20 @@ def update(k):
 
 ani = FuncAnimation(fig1, update, frames = len(frames), interval =50)
 ani.save(FIGURES / "heat_2d_source.gif", writer="pillow", fps=20)
+
+
+#same run as a heatmap
+fig2,ax2 = plt.subplots()
+im = ax2.imshow(frames[0].T,origin = 'lower',extent = [0,L,0,L],cmap = 'magma',vmin = -1, vmax = 1)
+fig2.colorbar(im,ax = ax2,label = 'u(x,y,t)')
+ax2.set_xlabel("x")
+ax2.set_ylabel("y")
+def update2(k):
+    im.set_data(frames[k].T)
+    ax2.set_title(f"t = {k*save_every*dt:.2f}")
+    return [im]
+
+
+ani2 = FuncAnimation(fig2, update2, frames = len(frames), interval =50)
+ani2.save(FIGURES / "heat_2d_source_heatmap.gif", writer="pillow", fps=20)
 plt.show()

@@ -84,6 +84,10 @@ an equally strong cooler at `(6, 6)`, both on the whole time.
 
 ![Animation of the 2D heat equation with a source](figures/heat_2d_source.gif)
 
+The same run as a heatmap, seen from above:
+
+![Heatmap of the 2D heat equation with a source](figures/heat_2d_source_heatmap.gif)
+
 The plate settles once the heat flowing away balances the source. About
 two thirds of the heat crosses to the cooler's half; the rest leaves through the
 sides.
