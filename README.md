@@ -71,6 +71,21 @@ The same run as a heatmap, with time going up:
 
 ![Heatmap of the wave over space and time](figures/wave_1d_heatmap.png)
 
+#### An interesting phenomenon of numerical solvers: numerical dispersion
+
+You would expect a smaller time step to give a better result. Here it does the
+opposite:
+
+![The same wave with two different time steps](figures/wave_1d_dispersion.png)
+
+The left end starts with a sudden jump, and a jump is made up of waves of all
+lengths. When `c dt/dx = 1`, they all travel at the right speed and the jump
+stays sharp. With a smaller time step the short waves travel too slowly, fall
+behind and show up as wiggles. The real string doesn't do this, it comes purely
+from the numerical method.
+
+Script: [`pde/wave_1d_dispersion.py`](pde/wave_1d_dispersion.py)
+
 ## Usage
 
 ```bash
