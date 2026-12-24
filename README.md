@@ -9,6 +9,7 @@ differential equations, written in Python with NumPy and Matplotlib.
 | Harmonic oscillator | Forward Euler on a first-order system | [`ode/forward_euler_oscillator.py`](ode/forward_euler_oscillator.py) |
 | 1D Poisson equation | Central differences, direct solve | [`pde/poisson_1d.py`](pde/poisson_1d.py) |
 | 2D Laplace equation | Five-point stencil, Jacobi iteration | [`pde/laplace_2d.py`](pde/laplace_2d.py) |
+| 2D heat equation | Forward Euler in time, central differences in space | [`pde/heat_2d.py`](pde/heat_2d.py) |
 | 1D wave equation | Central differences in space and time | [`pde/wave_1d.py`](pde/wave_1d.py) |
 
 ## Ordinary differential equations
@@ -58,6 +59,13 @@ grid.
 
 The boundary values do not match at the corner `(1, 0)`, which causes the sharp
 drop there.
+
+### 2D heat equation
+
+A Gaussian hot spot spreads out on the unit square. One side is held at
+`sin(πx)` and the other three at zero.
+
+![Animation of the 2D heat equation](figures/heat_2d.gif)
 
 ### 1D wave equation
 
