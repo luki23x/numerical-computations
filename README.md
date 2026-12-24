@@ -9,6 +9,7 @@ differential equations, written in Python with NumPy and Matplotlib.
 | Harmonic oscillator | Forward Euler on a first-order system | [`ode/forward_euler_oscillator.py`](ode/forward_euler_oscillator.py) |
 | 1D Poisson equation | Central differences, direct solve | [`pde/poisson_1d.py`](pde/poisson_1d.py) |
 | 2D Laplace equation | Five-point stencil, Jacobi iteration | [`pde/laplace_2d.py`](pde/laplace_2d.py) |
+| 1D wave equation | Central differences in space and time | [`pde/wave_1d.py`](pde/wave_1d.py) |
 
 ## Ordinary differential equations
 
@@ -57,6 +58,18 @@ grid.
 
 The boundary values do not match at the corner `(1, 0)`, which causes the sharp
 drop there.
+
+### 1D wave equation
+
+A string that starts flat and at rest. The left end is shaken with
+`3 cos(2πt) e^(-t)` and the right end is held still, so the waves travel
+across, flip and come back.
+
+![Animation of the string](figures/wave_1d.gif)
+
+The same run as a heatmap, with time going up:
+
+![Heatmap of the wave over space and time](figures/wave_1d_heatmap.png)
 
 ## Usage
 
