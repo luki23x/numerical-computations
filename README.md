@@ -10,6 +10,7 @@ differential equations, written in Python with NumPy and Matplotlib.
 | 1D Poisson equation | Central differences, direct solve | [`pde/poisson_1d.py`](pde/poisson_1d.py) |
 | 2D Laplace equation | Five-point stencil, Jacobi iteration | [`pde/laplace_2d.py`](pde/laplace_2d.py) |
 | 2D heat equation | Forward Euler in time, central differences in space | [`pde/heat_2d.py`](pde/heat_2d.py) |
+| 2D heat equation with a source | Forward Euler in time, central differences in space | [`pde/heat_2d_source.py`](pde/heat_2d_source.py) |
 | 1D wave equation | Central differences in space and time | [`pde/wave_1d.py`](pde/wave_1d.py) |
 
 ## Ordinary differential equations
@@ -74,6 +75,17 @@ steady state `0.5 sin(πx) sinh(πy) / sinh(π)`, which solves the Laplace equat
 Forward Euler is only stable here if `dt ≤ 1 / (2α(1/dx² + 1/dy²))`. The script
 uses 80% of that limit, which takes about 2,450 steps. Halving the grid spacing
 would need four times as many.
+
+### 2D heat equation with a source
+
+Solves `u_t = α(u_xx + u_yy) + f` on a plate that starts at zero, with all four
+sides held at zero. The source `f` is a Gaussian heater at `(0.25, 0.25)` that
+stays on the whole time.
+
+![Animation of the 2D heat equation with a source](figures/heat_2d_source.gif)
+
+The bump grows quickly at first, then slows down as more heat leaks out through
+the cold sides.
 
 ### 1D wave equation
 
