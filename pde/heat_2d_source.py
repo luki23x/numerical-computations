@@ -12,10 +12,10 @@ nx =100
 ny =100
 
 t0 = 0
-tend = 1
+tend = 10
 
 alpha = 1
-L = 1
+L = 10
 
 dx = L /(nx-1)
 dy = L/(ny-1)
@@ -43,12 +43,12 @@ u[:,-1] = 0
 u[:,0] = 0
 
 n =0
-save_every = 100
+save_every = 50
 frames = [u.copy()]
 
 #source, constant in time 
 xs,ys = x[:,None], y[None,:]
-f = 200*np.exp(-((xs - 0.25)**2 + (ys - 0.25)**2) / (2*0.05**2)) - 200 * np.exp(-((xs - 0.75)**2 + (ys - 0.75)**2) / (2*0.05**2))
+f = 2*np.exp(-((xs - 4)**2 + (ys - 4)**2) / (2*0.5**2)) - 2 * np.exp(-((xs - 6)**2 + (ys - 6)**2) / (2*0.5**2))
 
 for _ in range(nt):
     u_old = u.copy()
@@ -73,10 +73,9 @@ def update(k):
     ax1.set_zlim(-1,1)
     ax1.set_xlabel("x")
     ax1.set_ylabel("y")
-    ax1.set_title(f"t = {k*save_every*dt:.3f}")
+    ax1.set_title(f"t = {k*save_every*dt:.2f}")
 
 
-#only animate up to t = 0.2, after that it has settled
-ani = FuncAnimation(fig1, update, frames = 100, interval =50)
+ani = FuncAnimation(fig1, update, frames = len(frames), interval =50)
 ani.save(FIGURES / "heat_2d_source.gif", writer="pillow", fps=20)
 plt.show()
