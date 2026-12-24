@@ -46,8 +46,6 @@ nodes give a tridiagonal system, solved with `numpy.linalg.solve`.
 
 ![Solution of the 1D Poisson equation](figures/poisson_1d.png)
 
-The `cos(50x)` term is barely visible in the solution: inverting the second
-derivative divides a term of frequency `k` by `k²`, here 2500.
 
 ### 2D Laplace equation
 
