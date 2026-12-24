@@ -1,6 +1,9 @@
+from pathlib import Path
 import math
 import matplotlib.pyplot as plt
 import numpy as np
+
+FIGURES = Path(__file__).resolve().parent.parent / "figures"
 
 def f1(y1,t,y):
     return y1
@@ -55,14 +58,20 @@ y_num = np.array(y_axis)
 y_error = abs(y_analytical -y_num)
 
 plt.figure()
-plt.plot(t_axis,y_analytical, label = 'analyctical',color = 'red')
+plt.plot(t_axis,y_analytical, label = 'analytical',color = 'red')
 plt.plot(t_axis,y_axis, label = 'forward euler', color = 'blue')
+plt.xlabel('t')
+plt.ylabel('x(t)')
+plt.title("Forward Euler: x'' = -x")
 plt.legend()
+plt.savefig(FIGURES / "forward_euler_oscillator.png", dpi=150, bbox_inches="tight")
 
 plt.figure()
 plt.semilogy(t_axis,y_error)
-plt.legend()
+plt.xlabel('t')
+plt.ylabel('absolute error')
+plt.title('Forward Euler: error against the exact solution')
+plt.savefig(FIGURES / "forward_euler_oscillator_error.png", dpi=150, bbox_inches="tight")
 
 
 plt.show()
-

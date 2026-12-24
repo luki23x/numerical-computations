@@ -1,25 +1,70 @@
 # Numerical Computations
 
-A collection of numerical methods experiments in Python.
+Finite-difference and time-stepping solvers for ordinary and partial
+differential equations, written in Python with NumPy and Matplotlib.
 
-## Contents
+| Problem | Method | Script |
+| --- | --- | --- |
+| First-order ODE | Forward Euler | [`ode/forward_euler_first_order_ode.py`](ode/forward_euler_first_order_ode.py) |
+| Harmonic oscillator | Forward Euler on a first-order system | [`ode/forward_euler_oscillator.py`](ode/forward_euler_oscillator.py) |
+| 1D Poisson equation | Central differences, direct solve | [`pde/poisson_1d.py`](pde/poisson_1d.py) |
+| 2D Laplace equation | Five-point stencil, Jacobi iteration | [`pde/laplace_2d.py`](pde/laplace_2d.py) |
 
-### `poisson_1d.py` — 1D Poisson equation solver
+## Ordinary differential equations
 
-Solves the 1D Poisson equation
+### Harmonic oscillator
 
-    -u''(x) = f(x),   x in (a, b),   u(a) = u(b) = 0
+Solves `x'' = -x` with `x(0) = 1`, `x'(0) = 2` by rewriting it as two
+first-order equations, then compares the result with the exact solution
+`x(t) = cos(t) + 2 sin(t)`.
 
-with a second-order central finite-difference scheme on a uniform grid of
-interior nodes. The resulting tridiagonal linear system `K u = f` is solved
-with `numpy.linalg.solve`, and the solution is plotted with matplotlib.
+![Forward Euler solution of the harmonic oscillator](figures/forward_euler_oscillator.png)
 
-Change the right-hand side `f`, the interval `[a, b]` and the number of
-nodes `nodes_h` at the top of the script.
+The exact solution stays bounded, but the numerical one does not. Each forward
+Euler step multiplies the amplitude by `sqrt(1 + h²)`, so with `h = 0.01` it
+has grown by a factor of about 148 at `t = 1000`. A smaller step slows the
+growth but never removes it.
+
+![Error of forward Euler over time](figures/forward_euler_oscillator_error.png)
+
+### First-order ODE
+
+Solves `y' = -cos(y)` with `y(0) = 1`. The solution settles at the stable
+equilibrium `y = -π/2`.
+
+![Forward Euler solution of a first-order ODE](figures/forward_euler_first_order_ode.png)
+
+## Partial differential equations
+
+### 1D Poisson equation
+
+Solves `-u''(x) = f(x)` on `(0, 10)` with `u(0) = u(10) = 0` and
+`f(x) = sin(2x) + cos(50x)`. Second-order central differences on 1000 interior
+nodes give a tridiagonal system, solved with `numpy.linalg.solve`.
+
+![Solution of the 1D Poisson equation](figures/poisson_1d.png)
+
+The `cos(50x)` term is barely visible in the solution: inverting the second
+derivative divides a term of frequency `k` by `k²`, here 2500.
+
+### 2D Laplace equation
+
+Solves `Δu = 0` on the unit square with `u(x, 0) = 2 sin(x) - sin(2x)` and
+zero on the other three sides, using 20,000 Jacobi iterations on a 101 × 101
+grid.
+
+![Solution of the 2D Laplace equation](figures/laplace_2d.png)
+
+The boundary values do not match at the corner `(1, 0)`, which causes the sharp
+drop there.
 
 ## Usage
 
 ```bash
+git clone https://github.com/luki23x/numerical-computations.git
+cd numerical-computations
 pip install -r requirements.txt
-python poisson_1d.py
+python ode/forward_euler_oscillator.py
 ```
+
+Each script shows its plots and saves them to `figures/`.

@@ -1,6 +1,9 @@
+from pathlib import Path
 import math
 import matplotlib.pyplot as plt
 import numpy as np
+
+FIGURES = Path(__file__).resolve().parent.parent / "figures"
 
 node_x = 100
 node_y = 100
@@ -44,7 +47,5 @@ surf = ax.plot_surface(X, Y, u, cmap="magma", edgecolor="none")
 fig.colorbar(surf, shrink=0.6, aspect=10, label="u(x, y)")
 ax.set(xlabel="x", ylabel="y", zlabel="u", title="2D Laplace Solution")
 ax.view_init(elev=30, azim=45)  # Adjust viewing angle so both +100 and -100 edges are visible
+plt.savefig(FIGURES / "laplace_2d.png", dpi=150, bbox_inches="tight")
 plt.show()
-
-
-

@@ -1,6 +1,9 @@
+from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 import math
+
+FIGURES = Path(__file__).resolve().parent.parent / "figures"
 
 nodes_h = 1000
 a,b = 0,10 #interval
@@ -29,4 +32,8 @@ u = np.linalg.solve(k,f)
 
 
 plt.plot(x,u,linestyle = "-")
+plt.xlabel("x")
+plt.ylabel("u(x)")
+plt.title("1D Poisson: -u'' = sin(2x) + cos(50x)")
+plt.savefig(FIGURES / "poisson_1d.png", dpi=150, bbox_inches="tight")
 plt.show()
