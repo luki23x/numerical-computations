@@ -62,10 +62,20 @@ drop there.
 
 ### 2D heat equation
 
-A Gaussian hot spot spreads out on the unit square. One side is held at
-`sin(πx)` and the other three at zero.
+Solves `u_t = α(u_xx + u_yy)` on the unit square with `α = 1`, on a 100 × 100
+grid up to `t = 0.05`. The plate starts with a Gaussian hot spot of width
+`σ = 0.1` in the middle. The side `y = 1` is held at `sin(πx)` and the other
+three at zero.
 
 ![Animation of the 2D heat equation](figures/heat_2d.gif)
+
+The hot spot flattens out quickly, while heat keeps flowing in from the warm
+side. Over time the starting shape is forgotten and the solution approaches the
+steady state `sin(πx) sinh(πy) / sinh(π)`, which solves the Laplace equation.
+
+Forward Euler is only stable here if `dt ≤ 1 / (2α(1/dx² + 1/dy²))`. The script
+uses 80% of that limit, which takes about 2,450 steps. Halving the grid spacing
+would need four times as many.
 
 ### 1D wave equation
 
