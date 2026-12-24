@@ -74,7 +74,7 @@ The same run as a heatmap, with time going up:
 #### Numerical dispersion
 
 An interesting phenomenon of numerical solvers: a smaller time step can make
-the result worse. The wiggles come from the solver, not the string.
+the result worse. The wiggles come from the solver. The exact solution isnt subject to these kinds of phenomena.
 
 ![The same wave with two different time steps](figures/wave_1d_dispersion.png)
 
