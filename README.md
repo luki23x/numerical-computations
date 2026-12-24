@@ -22,7 +22,7 @@ first-order equations, then compares the result with the exact solution
 
 The exact solution stays bounded, but the numerical one does not. Each forward
 Euler step multiplies the amplitude by `sqrt(1 + h²)`, so with `h = 0.01` it
-has grown by a factor of about 148 at `t = 1000`. A smaller step slows the
+has grown by a factor of about 2.7 at `t = 200`. A smaller step slows the
 growth but never removes it.
 
 ![Error of forward Euler over time](figures/forward_euler_oscillator_error.png)

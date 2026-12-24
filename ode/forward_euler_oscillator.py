@@ -17,7 +17,7 @@ def f2(y1,t,y):
 
 y_0 = 1
 y_prime0 = 2
-t_end = 1000
+t_end = 200
 t = 0
 h = 1.e-2
 
