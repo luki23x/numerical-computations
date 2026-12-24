@@ -109,8 +109,8 @@ The same run as a heatmap, with time going up:
 
 #### Numerical dispersion
 
-An interesting phenomenon of numerical solvers: a smaller time step can make
-the approximation worse. The oscillations come from the solver. The exact solution isnt subject to these kinds of phenomena.
+An interesting phenomenon of numerical solvers, i stumbled upon while playing with the parameters: a smaller time step can make
+the approximation worse. The oscillations come from the solver. This phenomenon is known as numerical dispersion. 
 
 ![The same wave with two different time steps](figures/wave_1d_dispersion.png)
 
