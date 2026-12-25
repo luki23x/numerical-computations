@@ -50,14 +50,15 @@ nodes give a tridiagonal system, solved with `numpy.linalg.solve`.
 
 ### 2D Laplace equation
 
-Solves `Δu = 0` on the unit square with `u(x, 0) = 2 sin(x) - sin(2x)` and
-zero on the other three sides, using 20,000 Jacobi iterations on a 101 × 101
+Solves `Δu = 0` on the unit square with `u(x, 1) = sin(2πx)`, `u(1, y) = sin(πy)`
+and zero on the other two sides, using 20,000 Jacobi iterations on a 101 × 101
 grid.
 
 ![Solution of the 2D Laplace equation](figures/laplace_2d.png)
 
-The boundary values do not match at the corner `(1, 0)`, which causes the sharp
-drop there.
+The same solution as a heatmap:
+
+![Heatmap of the 2D Laplace solution](figures/laplace_2d_heatmap.png)
 
 ### 2D heat equation
 
