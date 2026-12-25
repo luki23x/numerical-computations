@@ -8,6 +8,7 @@ differential equations, written in Python with NumPy and Matplotlib.
 | First-order ODE | Forward Euler | [`ode/forward_euler_first_order_ode.py`](ode/forward_euler_first_order_ode.py) |
 | Harmonic oscillator | Forward Euler on a first-order system | [`ode/forward_euler_oscillator.py`](ode/forward_euler_oscillator.py) |
 | 1D Poisson equation | Central differences, direct solve | [`pde/poisson_1d.py`](pde/poisson_1d.py) |
+| 2D Poisson equation | Five-point stencil, Gauss-Seidel iteration | [`pde/poisson_2d.py`](pde/poisson_2d.py) |
 | 2D Laplace equation | Five-point stencil, Jacobi iteration | [`pde/laplace_2d.py`](pde/laplace_2d.py) |
 | 2D heat equation | Forward Euler in time, central differences in space | [`pde/heat_2d.py`](pde/heat_2d.py) |
 | 2D heat equation with a source | Forward Euler in time, central differences in space | [`pde/heat_2d_source.py`](pde/heat_2d_source.py) |
@@ -47,6 +48,18 @@ nodes give a tridiagonal system, solved with `numpy.linalg.solve`.
 
 ![Solution of the 1D Poisson equation](figures/poisson_1d.png)
 
+
+### 2D Poisson equation
+
+Solves `Δu = f` on the unit square with `u = 0` on all four sides. The source `f`
+is a Gaussian of width `σ = 0.1` in the middle. Uses 10,000 Gauss-Seidel
+iterations on a 100 × 100 grid, which take a bit under a minute.
+
+![Solution of the 2D Poisson equation](figures/poisson_2d.png)
+
+The same solution as a heatmap:
+
+![Heatmap of the 2D Poisson solution](figures/poisson_2d_heatmap.png)
 
 ### 2D Laplace equation
 
