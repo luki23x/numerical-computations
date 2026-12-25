@@ -45,9 +45,9 @@ with `dt = 0.01` up to `t = 50`.
 
 ![Animation of the Lorenz attractor](../figures/lorenz.gif)
 
-The trajectory circles one wing for a while, then jumps to the other, and never
-repeats. The system is chaotic: tiny differences grow quickly, so the exact path
-depends on the step size, but the butterfly shape stays the same.
+The trajectory circles one side then switches to the other, never repeating, 
+as the system is inherently chaotic. Due to its chaotic nature the systems outcome
+varies drastically, even when only changing the starting parameters ever so slightly.
 
 ### Tiny differences, big effect
 
