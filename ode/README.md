@@ -49,6 +49,16 @@ The trajectory circles one wing for a while, then jumps to the other, and never
 repeats. The system is chaotic: tiny differences grow quickly, so the exact path
 depends on the step size, but the butterfly shape stays the same.
 
+### Tiny differences, big effect
+
+Here the system is solved twice, and the starting `x` differs by only one
+millionth. The two curves look identical until about `t = 14`, then go completely
+different ways. This is the butterfly effect.
+
+![x over time for two almost identical starting points](../figures/lorenz_sensitivity.png)
+
+Script: [`lorenz_sensitivity.py`](lorenz_sensitivity.py)
+
 ### A butterfly that isn't real
 
 With `ρ = 20`, the solver also draws a butterfly, but only if the time step is
