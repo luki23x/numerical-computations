@@ -14,6 +14,7 @@ Click a problem for the equations, plots and notes, or browse by topic:
 | --- | --- | --- |
 | [First-order ODE](ode/README.md#first-order-ode) | Forward Euler | [`ode/forward_euler_first_order_ode.py`](ode/forward_euler_first_order_ode.py) |
 | [Harmonic oscillator](ode/README.md#harmonic-oscillator) | Forward Euler on a first-order system | [`ode/forward_euler_oscillator.py`](ode/forward_euler_oscillator.py) |
+| [Lorenz attractor](ode/README.md#lorenz-attractor) | Forward Euler on a first-order system | [`ode/lorenz.py`](ode/lorenz.py) |
 | [1D Poisson equation](pde/README.md#1d-poisson-equation) | Central differences, direct solve | [`pde/poisson_1d.py`](pde/poisson_1d.py) |
 | [2D Poisson equation](pde/README.md#2d-poisson-equation) | Five-point stencil, Gauss-Seidel iteration | [`pde/poisson_2d.py`](pde/poisson_2d.py) |
 | [2D Laplace equation](pde/README.md#2d-laplace-equation) | Five-point stencil, Jacobi iteration | [`pde/laplace_2d.py`](pde/laplace_2d.py) |

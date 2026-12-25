@@ -27,3 +27,24 @@ Solves `y' = -cos(y)` with `y(0) = 1`. The solution settles at the stable
 equilibrium `y = -π/2`.
 
 ![Forward Euler solution of a first-order ODE](../figures/forward_euler_first_order_ode.png)
+
+## Lorenz attractor
+
+Script: [`lorenz.py`](lorenz.py)
+
+Solves the Lorenz system
+
+```
+x' = σ(y - x)
+y' = x(ρ - z) - y
+z' = xy - βz
+```
+
+with `σ = 10`, `ρ = 28`, `β = 8/3`, starting at `(1, 1, 1)`. Uses forward Euler
+with `dt = 0.01` up to `t = 50`.
+
+![Animation of the Lorenz attractor](../figures/lorenz.gif)
+
+The trajectory circles one wing for a while, then jumps to the other, and never
+repeats. The system is chaotic: tiny differences grow quickly, so the exact path
+depends on the step size, but the butterfly shape stays the same.
