@@ -4,9 +4,9 @@ import numpy as np
 
 FIGURES = Path(__file__).resolve().parent.parent / "figures"
 
-node_x = 200
-node_y = 200
-n_iter = 40000
+node_x = 600
+node_y = 600
+n_iter = 100000
 L = 1
 R = 0.4
 x = np.linspace(0,L,node_x+1)
@@ -25,7 +25,7 @@ sigma = 0.4        #width in radians
 dtheta = (theta - theta0 + np.pi) % (2*np.pi) - np.pi   #angular distance to the peak, wrapped to [-pi,pi)
 g = np.exp(-dtheta**2 / (2*sigma**2))
 
-u = np.where(inside,0,g)
+u = np.where(inside,sigma/np.sqrt(2*np.pi),g)   #start at the average of g, converges faster than 0
 
 #solver: 
 
