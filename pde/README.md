@@ -40,6 +40,25 @@ The same solution as a heatmap:
 
 ![Heatmap of the 2D Laplace solution](../figures/laplace_2d_heatmap.png)
 
+## 2D Laplace equation on a disk
+
+Script: [`laplace_2d_disk.py`](laplace_2d_disk.py)
+
+Solves `Δu = 0` on a disk of radius `R = 0.4` centred in the unit square. The
+boundary value is a Gaussian in the angle, `g(θ) = exp(-(θ - π/2)² / (2σ²))` with
+`σ = 0.4`, so it peaks at the top of the circle. Uses 40,000 Jacobi iterations on
+a 201 × 201 grid.
+
+![Solution of the 2D Laplace equation on a disk](../figures/laplace_2d_disk.png)
+
+The same solution as a heatmap:
+
+![Heatmap of the 2D Laplace solution on a disk](../figures/laplace_2d_disk_heatmap.png)
+
+The grid stays square: a mask marks the points inside the disk, and all points
+outside are reset to `g(θ)` after every iteration. The value at the centre is the
+average of the boundary values, about `σ / √(2π) ≈ 0.16`.
+
 ## 2D heat equation
 
 Script: [`heat_2d.py`](heat_2d.py)
