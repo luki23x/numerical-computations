@@ -48,3 +48,13 @@ with `dt = 0.01` up to `t = 50`.
 The trajectory circles one wing for a while, then jumps to the other, and never
 repeats. The system is chaotic: tiny differences grow quickly, so the exact path
 depends on the step size, but the butterfly shape stays the same.
+
+### A butterfly that isn't real
+
+With `ρ = 20`, the solver also draws a butterfly, but only if the time step is
+too big. With a smaller step, the curve settles down to a single point instead.
+So the butterfly on the left comes from the solver, not from the equations.
+
+![Lorenz system with rho = 20 and two different time steps](../figures/lorenz_step_size.png)
+
+Script: [`lorenz_step_size.py`](lorenz_step_size.py)
